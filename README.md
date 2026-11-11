@@ -23,29 +23,27 @@
 - Nginx
 - pgAdmin
 
-##  Быстрый старт
-
 ### Требования
 - Docker и Docker Compose
 - Node.js 20+ (для локальной разработки)
 
 ### Запуск через Docker
-Клонировать репозиторий
 
-git clone <URL_РЕПОЗИТОРИЯ> cd ticket-booking
-Скопировать .env
+```bash
+# 1. Клонировать репозиторий
+git clone <URL_РЕПОЗИТОРИЯ>
+cd ticket-booking
 
+# 2. Скопировать .env
 cp backend/.env.example backend/.env
-Запустить все сервисы
 
+# 3. Запустить все сервисы
 docker-compose up --build
-Открыть в браузере
 
-Frontend: http://localhost:8080
-
-Backend API: http://localhost:3000
-
-pgAdmin: http://localhost:5050
+# 4. Открыть в браузере
+# Frontend: http://localhost:8080
+# Backend API: http://localhost:3000
+# pgAdmin: http://localhost:5050
 
 ### Локальная разработка
 
