@@ -29,53 +29,75 @@
 
 ### Запуск через Docker
 
+**1. Клонировать репозиторий**
+
 ```bash
-# 1. Клонировать репозиторий
 git clone <URL_РЕПОЗИТОРИЯ>
 cd ticket-booking
+```
 
-# 2. Скопировать .env
+**2. Скопировать .env**
+
+```bash
 cp backend/.env.example backend/.env
+```
 
-# 3. Запустить все сервисы
+**3. Запустить все сервисы**
+
+```bash
 docker-compose up --build
+```
 
-# 4. Открыть в браузере
-# Frontend: http://localhost:8080
-# Backend API: http://localhost:3000
-# pgAdmin: http://localhost:5050
+**4. Открыть в браузере**
+
+- Frontend: http://localhost:8080
+- Backend API: http://localhost:3000
+- pgAdmin: http://localhost:5050
 
 ### Локальная разработка
 
+**Backend:**
+
 ```bash
-# Backend
 cd backend
 npm install
 npm run start:dev
+```
 
-# Frontend (в другом терминале)
+**Frontend (в другом терминале):**
+
+```bash
 cd frontend
 npm install
 npm run dev
+```
 
-Тесты
+## Тесты
+
+```bash
 cd backend
 npm test
+```
 
-Структура проекта
+## Структура проекта
+
+```
 ticket-booking/
-├── backend/          # NestJS API
+├── backend/
 │   ├── src/
-│   │   ├── entities/     # Сущности БД
-│   │   ├── common/       # Общие модули (guards, decorators, schemas)
-│   │   └── migrations/   # Миграции TypeORM
-│   └── docker-compose.yml
-├── frontend/         # Vue 3 приложение
+│   │   ├── entities/
+│   │   ├── common/
+│   │   └── migrations/
+│   └── package.json
+├── frontend/
 │   └── src/
 ├── docker-compose.yml
 ├── README.md
 └── ПЛАН_ВЫПУСКА.md
+```
 
-Роли
-user — обычный пользователь (просмотр, бронирование)
-organizer — организатор (создание мероприятий)
+##  Роли
+
+- **user** — обычный пользователь (просмотр, бронирование)
+- **organizer** — организатор (создание мероприятий)
+
