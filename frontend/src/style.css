@@ -1,0 +1,39 @@
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+:root {
+	--soft-blush: #FFDBDA;
+	--old-rose: #DB7F8E;
+	--pale-slate: #D5C5C8;
+	--cool-steel: #9DA3A4;
+	--taupe-grey: #604D53;
+	--white: #FFFFFF;
+	--light-bg: #FDF5F5;
+}
+
+body {
+	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+	background-color: var(--light-bg);
+	color: var(--taupe-grey);
+}
+
+button {
+	font-family: inherit;
+}
+
+input, select, textarea {
+	font-family: inherit;
+}
+
+a {
+	color: var(--old-rose);
+}
+
+#app {
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+}

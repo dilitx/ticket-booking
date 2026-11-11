@@ -1,0 +1,85 @@
+services:
+  # База данных PostgreSQL
+  postgres:
+    container_name: ticket_postgres
+    image: postgres:14
+    environment:
+      POSTGRES_USER: nest_test
+      POSTGRES_PASSWORD: nest_test
+      POSTGRES_DB: nest_test
+      PGDATA: /data/postgres
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:5433:5432"
+    networks:
+      - ticket_network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nest_test"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # pgAdmin для управления БД
+  pgadmin:
+    container_name: ticket_pgadmin
+    image: dpage/pgadmin4
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@ticket.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+      PGADMIN_CONFIG_SERVER_MODE: 'false'
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    ports:
+      - "127.0.0.1:5050:80"
+    networks:
+      - ticket_network
+    depends_on:
+      - postgres
+    restart: unless-stopped
+
+  # Backend API (NestJS)
+  backend:
+    container_name: ticket_backend
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_USERNAME: nest_test
+      POSTGRES_PASSWORD: nest_test
+      POSTGRES_DATABASE: nest_test
+      JWT_SECRET: your-super-secret-jwt-key-at-least-32-characters-long
+      PORT: 3000
+    ports:
+      - "127.0.0.1:3000:3000"
+    networks:
+      - ticket_network
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # Frontend (Vue + Nginx)
+  frontend:
+    container_name: ticket_frontend
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "127.0.0.1:8080:80"
+    networks:
+      - ticket_network
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+networks:
+  ticket_network:
+    driver: bridge
+
+volumes:
+  pgdata:
+  pgadmin_data:

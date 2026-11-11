@@ -1,0 +1,8 @@
+npm run dev
+http://localhost:3000
+cd /Users/dianalitvinova/Documents/ticket-booking/backend
+cd ticket-booking-backend
+npm run start:dev
+docker-compose up --build
+docker-compose up --build --remove-orphans
+docker-compose exec backend npm run migration:run
